@@ -1,81 +1,92 @@
 [
-    {
-        "title": "Master Git & GitHub – Version Control Simplified",
-        "date": "30th December 2024",
-        "description": "Learn the fundamentals of Git and GitHub in this comprehensive version control session.\n\n🕕 Time: 6:00 PM - 7:30 PM (GMT+5:30)\n\n📍 External Virtual Platform\n\nWatch the full session here:\n\nhttps://www.youtube.com/watch?v=rHYEA3BZp9Q&t=1305s",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-master-git-amp-github-version-control-simplified/"
-    },
-    {
-        "title": "TechSprint Hackathon – Info Session",
-        "date": "26th December 2024",
-        "description": "TechSprint Hackathon Info Session hosted by GDG On Campus – SDSF DAVV.\n\n🕕 Time: 6:00 – 7:00 PM (GMT+5:30)\n\n📍 Virtual Event\n\nIn this session, participants discovered:\n\n- What TechSprint is all about\n\n- Why to participate\n\n- How the hackathon helps build, learn, network, and grow\n\nThe event concluded with an interactive Q&A session to clear all doubts and prepare participants for the hackathon journey.",
-        "link": "/techsprint"
-
-    },
-    {
-        "title": "Hands-On Workshop @ IET-DAVV College (Exclusive for IET-SDSF DAVV Students)",
-        "date": "1st November 2025",
-        "description": "Hands-on technical workshop conducted exclusively for IET-SDSF DAVV students.\n\n🕙 Time: 10:00 AM – 1:00 PM (GMT+5:30)\n\n📍 Venue: IET-DAVV College\n\nCatch a glimpse of the session here:\n\nhttps://www.youtube.com/shorts/7Cy2FZViHhk",
-        "link": "https://gdg.community.dev/events/details/google-gdg-cloud-indore-presents-hands-on-workshop-iet-davv-college-exclusive-for-iet-sdsf-davv-students/cohost-gdg-on-campus-school-of-data-science-and-forecasting-indore-india/"
-    },
-    {
-        "title": "Core Team Recruitments",
-        "date": "16th October 2025",
-        "description": "Core Team Recruitment Session hosted virtually.\n\n🕕 Time: 6:00 PM (GMT+5:30)\n\nWhat to Expect:\n\n- Core Team Insight: Learn about the GDG vision, explore specific roles (e.g., Cloud Lead, Marketing), and see the exclusive professional perks you'll gain.\n\n- How to Join: Get the official recruitment roadmap, including the application link, timeline, and what we look for in our leaders.\n\nIf you want industry exposure, resume-boosting skills, and a chance to make a real impact, this session was a must-attend!\n\nWatch here:\n\nhttps://www.youtube.com/watch?v=6f7AjLLXylE",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-core-team-recruitments/"
-    },
-    {
-        "title": "Intro to Google Cloud Study Jams",
-        "date": "9th October 2025",
-        "description": "Introductory session to Google Cloud Study Jams 2025.\n\n🕕 Time: 6:00 PM (GMT+5:30)\n\n📍 Platform: Bevy Virtual Meetup\n\nIn this session, we covered:\n\n- Why learning Google Cloud is essential for modern tech careers\n\n- How to register and participate in Google Cloud Study Jams 2025\n\nJoin the WhatsApp group for updates:\n\nhttps://chat.whatsapp.com/BRGCr2m37LIDEzwIrdtWCP\n\nWatch the session here:\n\nhttps://www.youtube.com/watch?v=mIyOdnhaOPY",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-intro-to-google-cloud-study-jams/"
-    },
-    {
-        "title": "GDG Overview, Upcoming events, Announcement of next GDG Lead.",
-        "date": "22nd September 2025",
-        "description": "We will be covering:\n\nIntroduction to GDG and its initiatives\n\nDiscussion on upcoming events and plans\n\nAnnouncement of the next GDG Lead\n\n✨ RSVP to secure your spot, connect with like-minded people, and meet the team!",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-gdg-overview-upcoming-events-announcement-of-next-gdg-lead/"
-    },
-    {
-        "title": "Cloud Bytes: Your CCD 2025 Intro!",
-        "date": "2nd July 2025",
-        "description": "Cloud Community Days 2025 Indore is on the horizon — and we’re thrilled to kick off the excitement with a power-packed virtual session featuring Karan Mittal , in collaboration with GDG On Campus chapters !",
-        "link": "https://gdg.community.dev/events/details/google-gdg-cloud-indore-presents-cloud-bytes-your-ccd-2025-intro/cohost-gdg-on-campus-school-of-data-science-and-forecasting-indore-india"
-    },
-    {
-        "title": "GSC PPT Discussion Session with GenAI Study Jams 2024 Swags Distribution",
-        "date": "18th March 2025",
-        "description": "Google Solutions Challenge: Project Submission & Swags Distribution organized by Google Developer Groups (GDG) On Campus at the School of Data Science and Forecasting.\n\nEvent Details:\n\n- 📅 Date: 18th March 2025\n\n- ⏰ Time: 3:00 PM (IST)\n\n- 📍 Venue: Seminar Hall, SDSF\n\nAgenda:\n\n- Introduction to Google Solutions Challenge (GSC) and project submission guidelines\n\n- Details on PPT submission deadlines\n\n- Swags distribution for participants",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-gsc-ppt-discussion-session-with-genai-study-jams-2024-swags-distribution/"
-    },
-    {
-        "title": "PPT/Project Discussion Session",
-        "date": "11th February 2025",
-        "description": "📢 Event: PPT/Project Discussion Session – Google Solution Challenge 2025 🚀\nAre you ready to submit your project for the Google Solution Challenge 2025 but unsure how to complete the official PPT template? Don’t worry! Join our PPT/Project Discussion Session, where we will guide you step-by-step on how to fill out the submission PPT and structure your project effectively.\n\n🔍 What to Expect?✅ Walkthrough of the Google Solution Challenge PPT – Learn how to fill each section correctly.\n\n✅ Project Structuring Guidance – Understand how to refine your solution before submission.\n\n✅ Recap of the Google Solution Challenge Info Session – Key takeaways and updates.\n\n✅ Q&A and Open Discussion – Get answers to all your doubts.\n\n\n\n🎯 Who Should Attend?\n\nParticipants of Google Solution Challenge 2025\n\n- Teams and individuals preparing for project submission\n\n- Anyone looking for clarity on the PPT and project development\n\n\n\n🚀 Why Attend?\n\n🔹 Ensure your PPT is complete and impactful for submission.\n\n🔹 Learn best practices to present your solution effectively.\n\n🔹 Gain insights from the previous info session and enhance your project.\n\n🔹 Clarify doubts with mentors and peers.\n\n\n\n📢 Don’t miss this crucial session! Register now and submit your project with confidence.\n\n\n\nLet’s make an impact together! 🌍💡",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-pptproject-discussion-session/"
-    },
-    {
-        "title": "Google Solutions Challenge Info Session",
-        "date": "3rd February 2025",
-        "description": "Join us for the Google Solutions Challenge Info Session, an exciting event designed to introduce you to the Google Solution Challenge 2025! This competition, hosted by Google Developer Groups (GDG) & Hack2Skill, challenges students to create innovative tech solutions that address one or more of the United Nations’ Sustainable Development Goals (SDGs) using Google technologies.\n\nIn this session, you will:\n\n✅ Learn about the challenge details, rules, and timeline\n\n✅ Get insights into Google technologies you can use\n\n✅ Discover team formation strategies and how to craft a strong project\n\n✅ Participate in a Q&A session\n\nWhether you're a beginner or an experienced developer, this session will equip you with the knowledge and motivation to kickstart your journey in the Google Solution Challenge. Don’t miss this opportunity to network, collaborate, and innovate for global impact!",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-google-solutions-challenge-info-session/"
-    },
-    {
-        "title": "Tech Winter Break + GDG On Campus School of Data Science and Forecasting",
-        "date": "22nd December 2024",
-        "description": "Join the Google Developer Groups (On Campus) webinar  on 22nd December at 7 PM to learn about the Google Solution Challenge. The session will cover the challenge overview, participation steps, and tips on leveraging Google technologies for success.\n\nSpeakers Sanika and Apoorv will guide you through this exciting opportunity. Don’t miss it!",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-tech-winter-break-gdg-on-campus-school-of-data-science-and-forecasting/"
-    },
-    {
-        "title": "Community Connect: GDG On Campus, GenAi & Core Team",
-        "date": "18th October 2024",
-        "description": "🚀 Get Ready for the GDG SDSF Community Connect! 🚀\n\n\nSupercharge your coding journey with creativity and the power of Generative AI! Join us tomorrow for an exciting briefing session hosted by Google Developer Groups - School of Data Science and Forecasting.\n\n\n📅 Date: 18th October 2024\n\n🕙 Time: 10 AM onwards\n\n📍 Venue: SDSF DAVV\n\n💻 Note: Don’t forget to bring your laptop!\n\n\n🔑 Agenda:\n\n- Introduction to GDG on Campus\n\n- GDG Core Team Registration\n\n- GenAI Study Jams: Code Redemption & Rules\n\n\nDon't miss out on this opportunity to explore GenAI, connect with fellow developers, and become part of our dynamic community. See you there!",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-community-connect-gdg-on-campus-genai-amp-core-team/"
-    },
-    {
-        "title": "GDG SDSF Info Session",
-        "date": "3rd October 2024",
-        "description": "This is an info session event on Google Developer Groups On Campus School of Data Science and Forecasting, Indore.\n\nIn this event, the concept of Google Developer Groups and it's goals will be discussed.\n\nSome more information and our future goals will be discussed will be revealed in this session",
-        "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-gdg-sdsf-info-session/"
-    }
+  {
+    "title": "Developing with Agents & TechSprint Hackathon Swags Distribution",
+    "date": "16th April 2026",
+    "description": "Google Developer Groups On Campus – SDSF hosted an exciting hands-on technical session followed by the official TechSprint Hackathon Swags Distribution ceremony.\n\n🕑 Time: 2:00 PM – 3:00 PM (IST)\n\n📍 Venue: SDSF, DAVV\n\n🎤 Speaker: Jahnavi Mishra (Web Dev Lead, GDGoC SDSF)\n\nSession Highlights:\n\n- Introduction to AI Agents & Vibe Coding IDE\n- Building a project from planning to execution\n- Working with MCP Servers\nThe session demonstrated how AI-powered development workflows can help developers rapidly transform ideas into working products.\n\n🎁 TechSprint Hackathon Swags Distribution\n\nFollowing the session, participants and winners of the TechSprint Hackathon received exclusive GDGoC swags in recognition of their dedication, innovation, and outstanding performance. The ceremony celebrated the success of the hackathon while bringing together the GDGoC SDSF community.",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-developing-with-agents/"
+  },
+  {
+    "title": "Machine Learning Unfolded",
+    "date": "15th April 2026",
+    "description": "Kickstart your journey into Artificial Intelligence and Machine Learning with this beginner-friendly session.\n\n🕑 Time: 2:00 PM – 3:00 PM (IST)\n\n📍 Venue: SDSF, DAVV\n\n🎤 Speaker: Trishansh Sahane (AI/ML & Data Science Lead, GDGoC SDSF)\n\nTopics Covered:\n\n- Introduction to AI, Machine Learning & Data Science\n\n- Building your first Machine Learning project from scratch\n\n- Roadmap to begin your AI/ML journey\n\nJoin us for an engaging session designed to help students take their first step into the world of AI and Machine Learning.",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-machine-learning-unfolded/"
+  },
+  {
+    "title": "Master Git & GitHub – Version Control Simplified",
+    "date": "30th December 2024",
+    "description": "Learn the fundamentals of Git and GitHub in this comprehensive version control session.\n\n🕕 Time: 6:00 PM - 7:30 PM (GMT+5:30)\n\n📍 External Virtual Platform\n\nWatch the full session here:\n\nhttps://www.youtube.com/watch?v=rHYEA3BZp9Q&t=1305s",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-master-git-amp-github-version-control-simplified/"
+  },
+  {
+    "title": "TechSprint Hackathon – Info Session",
+    "date": "26th December 2024",
+    "description": "TechSprint Hackathon Info Session hosted by GDG On Campus – SDSF DAVV.\n\n🕕 Time: 6:00 – 7:00 PM (GMT+5:30)\n\n📍 Virtual Event\n\nIn this session, participants discovered:\n\n- What TechSprint is all about\n\n- Why to participate\n\n- How the hackathon helps build, learn, network, and grow\n\nThe event concluded with an interactive Q&A session to clear all doubts and prepare participants for the hackathon journey.",
+    "link": "/techsprint"
+  },
+  {
+    "title": "Hands-On Workshop @ IET-DAVV College (Exclusive for IET-SDSF DAVV Students)",
+    "date": "1st November 2025",
+    "description": "Hands-on technical workshop conducted exclusively for IET-SDSF DAVV students.\n\n🕙 Time: 10:00 AM – 1:00 PM (GMT+5:30)\n\n📍 Venue: IET-DAVV College\n\nCatch a glimpse of the session here:\n\nhttps://www.youtube.com/shorts/7Cy2FZViHhk",
+    "link": "https://gdg.community.dev/events/details/google-gdg-cloud-indore-presents-hands-on-workshop-iet-davv-college-exclusive-for-iet-sdsf-davv-students/cohost-gdg-on-campus-school-of-data-science-and-forecasting-indore-india/"
+  },
+  {
+    "title": "Core Team Recruitments",
+    "date": "16th October 2025",
+    "description": "Core Team Recruitment Session hosted virtually.\n\n🕕 Time: 6:00 PM (GMT+5:30)\n\nWhat to Expect:\n\n- Core Team Insight: Learn about the GDG vision, explore specific roles (e.g., Cloud Lead, Marketing), and see the exclusive professional perks you'll gain.\n\n- How to Join: Get the official recruitment roadmap, including the application link, timeline, and what we look for in our leaders.\n\nIf you want industry exposure, resume-boosting skills, and a chance to make a real impact, this session was a must-attend!\n\nWatch here:\n\nhttps://www.youtube.com/watch?v=6f7AjLLXylE",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-core-team-recruitments/"
+  },
+  {
+    "title": "Intro to Google Cloud Study Jams",
+    "date": "9th October 2025",
+    "description": "Introductory session to Google Cloud Study Jams 2025.\n\n🕕 Time: 6:00 PM (GMT+5:30)\n\n📍 Platform: Bevy Virtual Meetup\n\nIn this session, we covered:\n\n- Why learning Google Cloud is essential for modern tech careers\n\n- How to register and participate in Google Cloud Study Jams 2025\n\nJoin the WhatsApp group for updates:\n\nhttps://chat.whatsapp.com/BRGCr2m37LIDEzwIrdtWCP\n\nWatch the session here:\n\nhttps://www.youtube.com/watch?v=mIyOdnhaOPY",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-intro-to-google-cloud-study-jams/"
+  },
+  {
+    "title": "GDG Overview, Upcoming events, Announcement of next GDG Lead.",
+    "date": "22nd September 2025",
+    "description": "We will be covering:\n\nIntroduction to GDG and its initiatives\n\nDiscussion on upcoming events and plans\n\nAnnouncement of the next GDG Lead\n\n✨ RSVP to secure your spot, connect with like-minded people, and meet the team!",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-gdg-overview-upcoming-events-announcement-of-next-gdg-lead/"
+  },
+  {
+    "title": "Cloud Bytes: Your CCD 2025 Intro!",
+    "date": "2nd July 2025",
+    "description": "Cloud Community Days 2025 Indore is on the horizon — and we’re thrilled to kick off the excitement with a power-packed virtual session featuring Karan Mittal , in collaboration with GDG On Campus chapters !",
+    "link": "https://gdg.community.dev/events/details/google-gdg-cloud-indore-presents-cloud-bytes-your-ccd-2025-intro/cohost-gdg-on-campus-school-of-data-science-and-forecasting-indore-india"
+  },
+  {
+    "title": "GSC PPT Discussion Session with GenAI Study Jams 2024 Swags Distribution",
+    "date": "18th March 2025",
+    "description": "Google Solutions Challenge: Project Submission & Swags Distribution organized by Google Developer Groups (GDG) On Campus at the School of Data Science and Forecasting.\n\nEvent Details:\n\n- 📅 Date: 18th March 2025\n\n- ⏰ Time: 3:00 PM (IST)\n\n- 📍 Venue: Seminar Hall, SDSF\n\nAgenda:\n\n- Introduction to Google Solutions Challenge (GSC) and project submission guidelines\n\n- Details on PPT submission deadlines\n\n- Swags distribution for participants",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-gsc-ppt-discussion-session-with-genai-study-jams-2024-swags-distribution/"
+  },
+  {
+    "title": "PPT/Project Discussion Session",
+    "date": "11th February 2025",
+    "description": "📢 Event: PPT/Project Discussion Session – Google Solution Challenge 2025 🚀\nAre you ready to submit your project for the Google Solution Challenge 2025 but unsure how to complete the official PPT template? Don’t worry! Join our PPT/Project Discussion Session, where we will guide you step-by-step on how to fill out the submission PPT and structure your project effectively.\n\n🔍 What to Expect?✅ Walkthrough of the Google Solution Challenge PPT – Learn how to fill each section correctly.\n\n✅ Project Structuring Guidance – Understand how to refine your solution before submission.\n\n✅ Recap of the Google Solution Challenge Info Session – Key takeaways and updates.\n\n✅ Q&A and Open Discussion – Get answers to all your doubts.\n\n\n\n🎯 Who Should Attend?\n\nParticipants of Google Solution Challenge 2025\n\n- Teams and individuals preparing for project submission\n\n- Anyone looking for clarity on the PPT and project development\n\n\n\n🚀 Why Attend?\n\n🔹 Ensure your PPT is complete and impactful for submission.\n\n🔹 Learn best practices to present your solution effectively.\n\n🔹 Gain insights from the previous info session and enhance your project.\n\n🔹 Clarify doubts with mentors and peers.\n\n\n\n📢 Don’t miss this crucial session! Register now and submit your project with confidence.\n\n\n\nLet’s make an impact together! 🌍💡",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-pptproject-discussion-session/"
+  },
+  {
+    "title": "Google Solutions Challenge Info Session",
+    "date": "3rd February 2025",
+    "description": "Join us for the Google Solutions Challenge Info Session, an exciting event designed to introduce you to the Google Solution Challenge 2025! This competition, hosted by Google Developer Groups (GDG) & Hack2Skill, challenges students to create innovative tech solutions that address one or more of the United Nations’ Sustainable Development Goals (SDGs) using Google technologies.\n\nIn this session, you will:\n\n✅ Learn about the challenge details, rules, and timeline\n\n✅ Get insights into Google technologies you can use\n\n✅ Discover team formation strategies and how to craft a strong project\n\n✅ Participate in a Q&A session\n\nWhether you're a beginner or an experienced developer, this session will equip you with the knowledge and motivation to kickstart your journey in the Google Solution Challenge. Don’t miss this opportunity to network, collaborate, and innovate for global impact!",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-google-solutions-challenge-info-session/"
+  },
+  {
+    "title": "Tech Winter Break + GDG On Campus School of Data Science and Forecasting",
+    "date": "22nd December 2024",
+    "description": "Join the Google Developer Groups (On Campus) webinar  on 22nd December at 7 PM to learn about the Google Solution Challenge. The session will cover the challenge overview, participation steps, and tips on leveraging Google technologies for success.\n\nSpeakers Sanika and Apoorv will guide you through this exciting opportunity. Don’t miss it!",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-tech-winter-break-gdg-on-campus-school-of-data-science-and-forecasting/"
+  },
+  {
+    "title": "Community Connect: GDG On Campus, GenAi & Core Team",
+    "date": "18th October 2024",
+    "description": "🚀 Get Ready for the GDG SDSF Community Connect! 🚀\n\n\nSupercharge your coding journey with creativity and the power of Generative AI! Join us tomorrow for an exciting briefing session hosted by Google Developer Groups - School of Data Science and Forecasting.\n\n\n📅 Date: 18th October 2024\n\n🕙 Time: 10 AM onwards\n\n📍 Venue: SDSF DAVV\n\n💻 Note: Don’t forget to bring your laptop!\n\n\n🔑 Agenda:\n\n- Introduction to GDG on Campus\n\n- GDG Core Team Registration\n\n- GenAI Study Jams: Code Redemption & Rules\n\n\nDon't miss out on this opportunity to explore GenAI, connect with fellow developers, and become part of our dynamic community. See you there!",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-community-connect-gdg-on-campus-genai-amp-core-team/"
+  },
+  {
+    "title": "GDG SDSF Info Session",
+    "date": "3rd October 2024",
+    "description": "This is an info session event on Google Developer Groups On Campus School of Data Science and Forecasting, Indore.\n\nIn this event, the concept of Google Developer Groups and it's goals will be discussed.\n\nSome more information and our future goals will be discussed will be revealed in this session",
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-gdg-sdsf-info-session/"
+  }
 ]
