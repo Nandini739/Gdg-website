@@ -1,32 +1,35 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom';
-import banner from './assets/banner.png'
+import logo from './assets/logo.png'
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
+const NAV_ITEMS = [
+    { path: '/', label: 'Home', color: 'var(--g-blue)' },
+    { path: '/events', label: 'Events', color: 'var(--g-red)' },
+    { path: '/flashback', label: 'Flashback', color: 'var(--g-yellow)' },
+    { path: '/team', label: 'Team', color: 'var(--g-green)' },
+    { path: '/contact-us', label: 'Contact Us', color: 'var(--g-blue)' },
+];
+
+const COMMUNITY_URL =
+    'https://gdg.community.dev/gdg-on-campus-school-of-data-science-and-forecasting-indore-india/';
+
 // --- ThemeToggle Component ---
-const ThemeToggle = ({ isDark, setIsDark }) => {
-    return (
-        <div 
-            onClick={() => setIsDark(!isDark)}
-            className="theme-toggle-btn"
-            style={{
-                cursor: 'pointer',
-                fontSize: '1.6rem',
-                marginLeft: '20px',
-                transition: 'all 0.3s ease',
-                display: 'flex',
-                alignItems: 'center'
-            }}
-        >
-            {isDark ? (
-                <i className="bi bi-sun-fill" style={{ color: '#EA4335' }}></i>
-            ) : (
-                <i className="bi bi-moon-stars-fill" style={{ color: '#FBBC05' }}></i>
-            )}
-        </div>
-    );
-};
+const ThemeToggle = ({ isDark, setIsDark }) => (
+    <button
+        type="button"
+        onClick={() => setIsDark(!isDark)}
+        className="theme-toggle-btn"
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={isDark ? 'Light mode' : 'Dark mode'}
+    >
+        <i
+            className={isDark ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill'}
+            style={{ color: isDark ? 'var(--g-yellow)' : 'var(--g-blue)' }}
+        />
+    </button>
+);
 
 // --- Main Navbar Component ---
 const Navbar = ({ isDark, setIsDark }) => {
@@ -35,10 +38,8 @@ const Navbar = ({ isDark, setIsDark }) => {
     const location = useLocation();
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 10);
-        };
-        window.addEventListener('scroll', handleScroll);
+        const handleScroll = () => setScrolled(window.scrollY > 10);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -47,89 +48,69 @@ const Navbar = ({ isDark, setIsDark }) => {
     }, [location]);
 
     useGSAP(() => {
-        gsap.from(".navbar-brand img", { y: -50, opacity: 0, duration: 1, ease: "power3.out" });
-        gsap.from(".nav-item", { y: -20, opacity: 0, stagger: 0.1, duration: 0.8, ease: "power2.out" });
+        gsap.from(".navbar-brand img", { y: -40, opacity: 0, duration: 0.9, ease: "power3.out" });
+        gsap.from(".nav-item", { y: -18, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power2.out" });
     }, []);
 
-    const navStyle = {
-        background: scrolled ? 'var(--nav-bg-scrolled)' : 'transparent',
-        transition: 'all 0.3s ease-in-out',
-        position: 'sticky',
-        top: 0,
-        zIndex: 1000,
-        padding: scrolled ? '15px 0' : '25px 0', 
-        backdropFilter: scrolled ? 'blur(10px)' : 'none',
-        borderBottom: scrolled ? '1px solid var(--nav-border)' : 'none',
-    };
-
     return (
-        <nav className={`navbar navbar-expand-md ${scrolled ? 'shadow-sm' : ''}`} style={navStyle}>
+        <nav className={`navbar navbar-expand-md gdg-navbar ${scrolled ? 'scrolled' : ''}`}>
             <div className="container d-flex justify-content-between align-items-center">
-                
+
                 {/* Brand / Logo */}
-                <Link className="navbar-brand" to="/">
-                    <img src={banner} alt="GDG SDSF" 
+                <Link className="navbar-brand p-0 m-0" to="/">
+                    {/* Stacked mark — sized by height in CSS (it is 2:1, not 6:1
+                        like the old banner) so the navbar stays compact and the
+                        size stays responsive to window resizes. */}
+                    <img
+                        src={logo}
+                        alt="GDG On Campus · School of Data Science and Forecasting"
                         className="nav-logo"
-                        style={{
-                            width: window.innerWidth < 768 ? '220px' : '350px',
-                            transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                            transform: scrolled ? 'scale(0.85)' : 'scale(1)',
-                            filter: 'var(--logo-filter)' 
-                        }} 
+                        style={{ filter: 'var(--logo-filter)' }}
                     />
                 </Link>
 
-                <div className="d-flex align-items-center">
-                    <div className="d-md-none me-3">
-                        <ThemeToggle isDark={isDark} setIsDark={setIsDark} />
-                    </div>
-
+                <div className="d-flex align-items-center d-md-none">
+                    <ThemeToggle isDark={isDark} setIsDark={setIsDark} />
                     <button
-                        className={`navbar-toggler ${mobileMenuOpen ? '' : 'collapsed'}`}
+                        className={`navbar-toggler nav-burger ms-2 ${mobileMenuOpen ? 'open' : 'collapsed'}`}
                         type="button"
+                        aria-expanded={mobileMenuOpen}
+                        aria-label="Toggle navigation"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        style={{ border: 'none', outline: 'none', boxShadow: 'none' }}
                     >
-                        <span className="navbar-toggler-icon" style={{ filter: 'var(--toggler-filter)', width: '1.5em', height: '1.5em' }}></span>
+                        <span /><span /><span />
                     </button>
                 </div>
 
-                <div className={`collapse navbar-collapse justify-content-end ${mobileMenuOpen ? 'show' : ''}`} id="navbarNav">
-                    <ul className="navbar-nav align-items-center">
-                        {['/', '/events', '/flashback', '/team','/contact-us'].map((path, index) => {
-                            const labels = ['Home', 'Events', 'Flashback', 'Team', 'Contact Us'];
-                            const colors = ['#4285F4', '#EA4335', '#FBBC05', '#34A853', '#34A853'];
-                            return (
-                                <li className="nav-item" key={path}>
-                                    <Link 
-                                        className={`nav-link px-4 ${location.pathname === path ? 'active' : ''}`} 
-                                        to={path}
-                                        style={{ 
-                                            color: 'var(--nav-text)', 
-                                            fontWeight: '600', 
-                                            fontSize: '1.15rem',
-                                            transition: 'color 0.3s ease'
-                                        }}
-                                        onMouseEnter={(e) => gsap.to(e.target, { color: colors[index], y: -2, duration: 0.2 })}
-                                        onMouseLeave={(e) => gsap.to(e.target, { color: 'var(--nav-text)', y: 0, duration: 0.2 })}
-                                    >
-                                        {labels[index]}
-                                    </Link>
-                                </li>
-                            );
-                        })}
-                        {/* <li className="nav-item">
-                            <a className="nav-link px-4" href="mailto:gdsc.sdsf@gmail.com" 
-                                style={{ 
-                                    color: 'var(--nav-text)', 
-                                    fontWeight: '600', 
-                                    fontSize: '1.15rem' 
-                                }}>
-                                Contact Us
+                <div
+                    className={`collapse navbar-collapse justify-content-end ${mobileMenuOpen ? 'show' : ''}`}
+                    id="navbarNav"
+                >
+                    <ul className="navbar-nav align-items-md-center gap-md-1">
+                        {NAV_ITEMS.map(({ path, label, color }) => (
+                            <li className="nav-item" key={path}>
+                                <Link
+                                    className={`nav-link gdg-nav-link ${location.pathname === path ? 'active' : ''}`}
+                                    to={path}
+                                    style={{ '--link-color': color }}
+                                >
+                                    {label}
+                                </Link>
+                            </li>
+                        ))}
+
+                        <li className="nav-item ms-md-3 mt-3 mt-md-0">
+                            <a
+                                className="nav-cta"
+                                href={COMMUNITY_URL}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                Join Us <i className="bi bi-arrow-up-right ms-1" />
                             </a>
-                        </li> */}
-                        
-                        <li className="nav-item d-none d-md-block">
+                        </li>
+
+                        <li className="nav-item d-none d-md-block ms-md-2">
                             <ThemeToggle isDark={isDark} setIsDark={setIsDark} />
                         </li>
                     </ul>

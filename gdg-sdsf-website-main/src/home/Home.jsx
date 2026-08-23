@@ -1,7 +1,12 @@
-import React, { useRef, useEffect } from 'react';
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import hero from '../assets/hero.png';
 import red from '../assets/red.png';
 import blue from '../assets/blue.png';
+
+import events from '../events/events.json';
+import team from '../team/team.json';
+import flashbacks from '../flashback/flashback.json';
 
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -10,519 +15,415 @@ import { TextPlugin } from "gsap/TextPlugin";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, TextPlugin);
 
+// Stats are derived from the site's own data so they can never go stale.
+const stats = [
+    { value: events.length, suffix: '+', label: 'Events Hosted', color: 'var(--g-blue)' },
+    { value: Object.keys(team).length, suffix: '', label: 'Years Running', color: 'var(--g-red)' },
+    { value: Object.values(team).flat().length, suffix: '', label: 'Core Team Members', color: 'var(--g-yellow)' },
+    { value: flashbacks.reduce((n, f) => n + f.images.length, 0), suffix: '+', label: 'Moments Captured', color: 'var(--g-green)' },
+];
+
+const focusAreas = [
+    { icon: 'bi-code-slash', label: 'Web Development', color: 'var(--g-blue)' },
+    { icon: 'bi-cpu', label: 'AI & Machine Learning', color: 'var(--g-red)' },
+    { icon: 'bi-cloud', label: 'Google Cloud', color: 'var(--g-yellow)' },
+    { icon: 'bi-android2', label: 'Android', color: 'var(--g-green)' },
+    { icon: 'bi-git', label: 'Open Source', color: 'var(--g-blue)' },
+    { icon: 'bi-palette', label: 'UI / UX Design', color: 'var(--g-red)' },
+];
+
 const Home = () => {
-const heroRef = useRef(null);
-const section1Ref = useRef(null);
-const section2Ref = useRef(null);
-const section3Ref = useRef(null);
-const floatingElementsRef = useRef([]);
-const textRevealRef = useRef(null);
+    const heroRef = useRef(null);
+    const statsRef = useRef(null);
+    const section1Ref = useRef(null);
+    const section2Ref = useRef(null);
+    const ctaRef = useRef(null);
 
-useGSAP(() => {
-// Enhanced Hero section animation with more sophisticated effects
-const heroTl = gsap.timeline();
+    useGSAP(() => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Hero image with 3D rotation and scale
-heroTl.from(".hero-image", {
-x: 150,
-y: 50,
-rotationY: 45,
-scale: 0.8,
-opacity: 0,
-duration: 1.5,
-ease: "power3.out"
-});
+        // Headings carry their real text in the markup for SEO and no-JS readers;
+        // we clear them here (before paint) and type them back in.
+        const typeIn = (selector, trigger) => {
+            const el = document.querySelector(selector);
+            if (!el) return;
+            const full = el.dataset.text || el.textContent.trim();
+            el.dataset.text = full;
 
-// IMPROVED HERO TYPE ANIMATION
-// We ensure the element is visible, then type the text with a "stepped" ease for a more mechanical feel
-heroTl.set(".hero-title", { opacity: 1 })
-.to(".hero-title", {
-duration: 2,
-text: "Hello, Programmers!",
-ease: "none", // Mechanical typing usually looks best with linear ease
-}, "-=1");
+            if (reduced) return;
 
-// Animate the gradient background position
-gsap.to(".hero-title", {
-backgroundPosition: "200% 50%",
-duration: 3,
-ease: "none",
-repeat: -1,
-yoyo: true
-});
+            gsap.set(el, { text: "" });
 
-// Text with staggered word animation
-heroTl.from(".hero-text", {
-y: 40,
-opacity: 0,
-duration: 0.8,
-ease: "power2.out"
-}, "-=0.5");
+            gsap.to(el, {
+                duration: Math.min(2, full.length * 0.055),
+                text: full,
+                ease: "none",
+                // Caret appears only while typing, never on an empty off-screen heading.
+                onStart: () => el.classList.add('is-typing'),
+                onComplete: () => el.classList.remove('is-typing'),
+                ...(trigger
+                    ? { scrollTrigger: { trigger, start: "top 78%", once: true } }
+                    : {}),
+            });
+        };
 
-// Button with bounce and glow effect
-heroTl.from(".hero-button", {
-scale: 0.5,
-rotation: 10,
-opacity: 0,
-duration: 0.8,
-ease: "elastic.out(1, 0.5)"
-}, "-=0.6");
+        /* ---------------------------------------------------------------- Hero */
+        const heroTl = gsap.timeline();
 
-// Add continuous floating animation to hero image (with performance optimization)
-gsap.to(".hero-image", {
-y: "+=20",
-duration: 3,
-ease: "power1.inOut",
-repeat: -1,
-yoyo: true,
-force3D: true // Enable hardware acceleration
-});
+        heroTl.from(".hero-badge", { y: -18, opacity: 0, duration: 0.6, ease: "power2.out" });
 
-// Smooth Section animations with ScrollTrigger
-// Section 1 animations + Typewriter
-gsap.to(".section1-content h1", {
-scrollTrigger: {
-trigger: section1Ref.current,
-start: "top 80%",
-toggleActions: "play none none reverse"
-},
-duration: 1.2,
-text: "What we do!",
-ease: "power1.in"
-});
+        typeIn(".hero-title");
 
-gsap.from(".section1-image", {
-scrollTrigger: {
-trigger: section1Ref.current,
-start: "top 80%",
-toggleActions: "play none none reverse"
-},
-x: -80,
-opacity: 0,
-duration: 1.2,
-ease: "power3.out"
-});
+        heroTl.from(".hero-text", { y: 30, opacity: 0, duration: 0.8, ease: "power2.out" }, "-=0.2")
+            .from(".hero-actions > *", {
+                y: 22,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.12,
+                ease: "back.out(1.6)",
+            }, "-=0.4")
+            .from(".scroll-cue", { opacity: 0, duration: 0.6 }, "-=0.2");
 
-gsap.from(".section1-content p", {
-scrollTrigger: {
-trigger: section1Ref.current,
-start: "top 80%",
-toggleActions: "play none none reverse"
-},
-y: 40,
-opacity: 0,
-duration: 1,
-ease: "power3.out"
-});
+        heroTl.from(".hero-image", {
+            x: 120,
+            rotationY: 35,
+            scale: 0.85,
+            opacity: 0,
+            duration: 1.4,
+            ease: "power3.out",
+        }, 0);
 
-// Section 2 animations + Typewriter
-gsap.to(".section2-content h1", {
-scrollTrigger: {
-trigger: section2Ref.current,
-start: "top 80%",
-toggleActions: "play none none reverse"
-},
-duration: 1.5,
-text: "What we have done!",
-ease: "power1.in"
-});
+        // Sweep the gradient across the wordmark, forever.
+        gsap.to(".hero-title", {
+            backgroundPosition: "200% 50%",
+            duration: 8,
+            ease: "none",
+            repeat: -1,
+            yoyo: true,
+        });
 
-gsap.from(".section2-image", {
-scrollTrigger: {
-trigger: section2Ref.current,
-start: "top 80%",
-toggleActions: "play none none reverse"
-},
-x: 80,
-opacity: 0,
-duration: 1.2,
-ease: "power3.out"
-});
+        gsap.to(".hero-image", {
+            y: "+=18",
+            duration: 3.5,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            force3D: true,
+        });
 
-gsap.from(".section2-content p", {
-scrollTrigger: {
-trigger: section2Ref.current,
-start: "top 80%",
-toggleActions: "play none none reverse"
-},
-y: 40,
-opacity: 0,
-duration: 1,
-ease: "power3.out"
-});
+        /* -------------------------------------------------- Scroll progress bar */
+        gsap.to(".scroll-progress", {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: { start: 0, end: "max", scrub: 0.25 },
+        });
 
-// Set transform origins for hover effects
-gsap.set(".section1-image, .section2-image", { transformOrigin: "center center" });
+        /* ------------------------------------------------------ Parallax orbs */
+        gsap.utils.toArray(".floating-element").forEach((orb, i) => {
+            gsap.to(orb, {
+                y: (i % 2 === 0 ? -1 : 1) * gsap.utils.random(60, 120),
+                ease: "none",
+                scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1 },
+            });
+            gsap.to(orb, {
+                x: `random(-14, 14)`,
+                rotation: `random(-12, 12)`,
+                duration: gsap.utils.random(4, 7),
+                ease: "sine.inOut",
+                repeat: -1,
+                yoyo: true,
+                force3D: true,
+            });
+        });
 
-// Floating background elements (optimized for performance)
-gsap.to(".floating-element", {
-y: "random(-20, 20)",
-x: "random(-10, 10)",
-rotation: "random(-5, 5)",
-duration: "random(3, 6)",
-ease: "power1.inOut",
-repeat: -1,
-yoyo: true,
-stagger: 0.5,
-force3D: true,
-willChange: "transform"
-});
+        /* -------------------------------------------------------- Stats count-up */
+        gsap.utils.toArray(".stat-value").forEach((el) => {
+            const target = Number(el.dataset.value);
+            const suffix = el.dataset.suffix || '';
+            const counter = { n: 0 };
 
-// Add continuous rotation to floating elements (optimized)
-gsap.to(".floating-element", {
-rotation: 360,
-duration: 20,
-ease: "none",
-repeat: -1,
-force3D: true,
-willChange: "transform"
-});
+            if (reduced) return;
 
-// Mobile optimization - reduce animations on smaller screens
-if (window.innerWidth < 768) {
-gsap.set(".floating-element", { scale: 0.7 });
-gsap.set(".hero-image", { scale: 0.9 });
-}
-}, []);
+            // Markup ships the real number (SEO / no-JS); zero it before paint
+            // so the count-up doesn't visibly snap backwards on scroll-in.
+            el.textContent = '0' + suffix;
 
-return (
-<>
-{/* Hero Section with Parallax */}
-<div className="position-relative overflow-hidden" ref={heroRef}>
-<div className="parallax-bg" data-speed="0.2"
-style={{
-position: 'absolute',
-top: 0,
-left: 0,
-width: '100%',
-height: '100%',
-background: 'radial-gradient(circle at 10% 20%, rgba(66, 133, 244, 0.05) 0%, rgba(234, 67, 53, 0.05) 90%)',
-zIndex: -1
-}}></div>
+            gsap.to(counter, {
+                n: target,
+                duration: 1.6,
+                ease: "power2.out",
+                scrollTrigger: { trigger: statsRef.current, start: "top 85%", once: true },
+                onUpdate: () => { el.textContent = Math.round(counter.n) + suffix; },
+            });
+        });
 
-{/* Floating background elements */}
-<div className="floating-element" style={{
-position: 'absolute',
-top: '10%',
-left: '10%',
-width: '60px',
-height: '60px',
-background: 'linear-gradient(45deg, rgba(66, 133, 244, 0.1), rgba(234, 67, 53, 0.1))',
-borderRadius: '50%',
-zIndex: -1
-}}></div>
-<div className="floating-element" style={{
-position: 'absolute',
-top: '20%',
-right: '15%',
-width: '40px',
-height: '40px',
-background: 'linear-gradient(45deg, rgba(52, 168, 83, 0.1), rgba(251, 188, 5, 0.1))',
-borderRadius: '50%',
-zIndex: -1
-}}></div>
-<div className="floating-element" style={{
-position: 'absolute',
-bottom: '20%',
-left: '20%',
-width: '80px',
-height: '80px',
-background: 'linear-gradient(45deg, rgba(234, 67, 53, 0.1), rgba(251, 188, 5, 0.1))',
-borderRadius: '50%',
-zIndex: -1
-}}></div>
-<div className="floating-element" style={{
-position: 'absolute',
-bottom: '30%',
-right: '10%',
-width: '50px',
-height: '50px',
-background: 'linear-gradient(45deg, rgba(66, 133, 244, 0.1), rgba(52, 168, 83, 0.1))',
-borderRadius: '50%',
-zIndex: -1
-}}></div>
+        gsap.from(".stat-card", {
+            y: 28,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: statsRef.current, start: "top 85%", once: true },
+        });
 
-<div className="container col-xxl-8">
-<div className="row flex-lg-row-reverse align-items-center g-5 py-5" style={{ minHeight: "100vh" }}>
-<div className="col-10 col-sm-8 col-lg-6">
-<img src={hero} className="d-block mx-lg-auto img-fluid hero-image" alt="Hero" height="488" width="488" loading="lazy"
-style={{
-filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.15))',
-transform: 'perspective(1000px) rotateY(-5deg)',
-transition: 'transform 0.5s ease',
-}}
-onMouseEnter={(e) => {
-gsap.to(e.target, {
-rotationY: '5deg',
-duration: 0.5,
-ease: 'power2.out'
-});
-}}
-onMouseLeave={(e) => {
-gsap.to(e.target, {
-rotationY: '-5deg',
-duration: 0.5,
-ease: 'power2.out'
-});
-}}
-/>
-</div>
-<div className="col-lg-6">
-{/* FIX: Increased line-height and added padding-bottom to prevent 'g' from clipping */}
-<h1 className="display-4 fw-bold text-body-emphasis mb-4 hero-title"
-style={{
-background: 'linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853)',
-WebkitBackgroundClip: 'text',
-WebkitTextFillColor: 'transparent',
-backgroundSize: '300% 100%',
-animation: 'gradient 6s ease infinite',
-opacity: 0,
-lineHeight: '1.4',
-paddingBottom: '15px'
-}}>
-</h1>
-<p className="lead hero-text" style={{ fontSize: '1.2rem', lineHeight: '1.6' }}>
-Google Developer Groups are university based community groups for students interested in Google developer technologies. Students from all undergraduate or graduate programs with an interest in growing as a developer are welcome. By joining a GDG, students grow their knowledge in a peer-to-peer learning environment and build solutions for local businesses and their community.
-</p>
-<div className="d-grid gap-2 d-md-flex justify-content-md-start mt-4">
-<a href="https://gdg.community.dev/gdg-on-campus-school-of-data-science-and-forecasting-indore-india/" target='_blank' rel="noreferrer" className="hero-button">
-<button type="button" className="btn btn-primary btn-lg px-4 me-md-2"
-style={{
-background: 'linear-gradient(45deg, #4285F4, #0F9D58)',
-border: 'none',
-borderRadius: '30px',
-padding: '12px 30px',
-boxShadow: '0 4px 15px rgba(66, 133, 244, 0.3)',
-transition: 'all 0.3s ease'
-}}
-onMouseEnter={(e) => {
-gsap.to(e.target, {
-scale: 1.05,
-boxShadow: '0 6px 20px rgba(66, 133, 244, 0.4)',
-duration: 0.3
-});
-}}
-onMouseLeave={(e) => {
-gsap.to(e.target, {
-scale: 1,
-boxShadow: '0 4px 15px rgba(66, 133, 244, 0.3)',
-duration: 0.3
-});
-}}>
-Know More
-</button>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
+        /* ----------------------------------------------------------- Section 1 */
+        typeIn(".section1-heading", section1Ref.current);
 
-<div className="container">
-<hr className="my-0" style={{ height: '2px', background: 'linear-gradient(to right, transparent, rgba(66, 133, 244, 0.5), transparent)' }} />
-</div>
+        gsap.from(".section1-image", {
+            scrollTrigger: { trigger: section1Ref.current, start: "top 78%", once: true },
+            x: -70, opacity: 0, duration: 1.1, ease: "power3.out",
+        });
 
-{/* What we do section */}
-<div className="position-relative overflow-hidden" ref={section1Ref}>
-<div className="parallax-bg" data-speed="0.1"
-style={{
-position: 'absolute',
-top: 0,
-left: 0,
-width: '100%',
-height: '100%',
-background: 'radial-gradient(circle at 90% 10%, rgba(52, 168, 83, 0.05) 0%, rgba(251, 188, 5, 0.05) 90%)',
-zIndex: -1
-}}></div>
-<div className="container col-xxl-8">
-<div className="row flex-lg-row-reverse align-items-center g-5 py-5" style={{ minHeight: "100vh" }}>
-<div className="col-lg-6 section1-content">
-<h1 className="display-5 fw-bold text-body-emphasis mb-4 text-reveal"
-style={{
-color: '#4285F4',
-position: 'relative',
-lineHeight: '1.4',
-paddingBottom: '10px'
-}}>
-<span style={{
-position: 'absolute',
-bottom: '-10px',
-left: '0',
-width: '80px',
-height: '4px',
-background: '#4285F4',
-borderRadius: '2px'
-}}></span>
-</h1>
-<p className="lead" style={{ fontSize: '1.2rem', lineHeight: '1.6' }}>
-Google Developer Groups on Campus at the School of Data Science and Forecasting, DAVV, is a student-led technical club dedicated to fostering a vibrant community of tech enthusiasts. Our club empowers students to explore the latest advancements in computer technology, collaborate with like-minded peers and develop valuable skills through hands-on learning and engaging events.
-</p>
-</div>
-<div className="col-10 col-sm-8 col-lg-6">
-<img src={blue} className="d-block mx-lg-auto img-fluid section1-image" alt="What we do" height="488" width="488" loading="lazy"
-style={{
-filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.15))',
-borderRadius: '20px',
-transform: 'perspective(1000px) rotateY(5deg)'
-}}
-onMouseEnter={(e) => {
-gsap.to(e.target, {
-rotationY: '-5deg',
-duration: 0.5,
-ease: 'power2.out'
-});
-}}
-onMouseLeave={(e) => {
-gsap.to(e.target, {
-rotationY: '5deg',
-duration: 0.5,
-ease: 'power2.out'
-});
-}}
-/>
-</div>
-</div>
-</div>
-</div>
+        gsap.from(".section1-content .reveal", {
+            scrollTrigger: { trigger: section1Ref.current, start: "top 78%", once: true },
+            y: 34, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out",
+        });
 
-<div className="container">
-<hr className="my-0" style={{ height: '2px', background: 'linear-gradient(to right, transparent, rgba(234, 67, 53, 0.5), transparent)' }} />
-</div>
+        gsap.from(".focus-chip", {
+            scrollTrigger: { trigger: ".focus-strip", start: "top 88%", once: true },
+            y: 18, opacity: 0, scale: 0.92, duration: 0.5, stagger: 0.07, ease: "back.out(1.7)",
+        });
 
-{/* What we have done section */}
-<div className="position-relative overflow-hidden" ref={section2Ref}>
-<div className="parallax-bg" data-speed="0.15"
-style={{
-position: 'absolute',
-top: 0,
-left: 0,
-width: '100%',
-height: '100%',
-background: 'radial-gradient(circle at 10% 90%, rgba(234, 67, 53, 0.05) 0%, rgba(251, 188, 5, 0.05) 90%)',
-zIndex: -1
-}}></div>
-<div className="container col-xxl-8">
-<div className="row flex-lg-row-reverse align-items-center g-5 py-5" style={{ minHeight: "100vh" }}>
-<div className="col-10 col-sm-8 col-lg-6">
-<img src={red} className="d-block mx-lg-auto img-fluid section2-image" alt="What we have done" height="488" width="488" loading="lazy"
-style={{
-filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.15))',
-borderRadius: '20px',
-transform: 'perspective(1000px) rotateY(-5deg)'
-}}
-onMouseEnter={(e) => {
-gsap.to(e.target, {
-rotationY: '5deg',
-duration: 0.5,
-ease: 'power2.out'
-});
-}}
-onMouseLeave={(e) => {
-gsap.to(e.target, {
-rotationY: '-5deg',
-duration: 0.5,
-ease: 'power2.out'
-});
-}}
-/>
-</div>
-<div className="col-lg-6 section2-content">
-<h1 className="display-5 fw-bold text-body-emphasis mb-4 text-reveal"
-style={{
-color: '#EA4335',
-position: 'relative',
-lineHeight: '1.4',
-paddingBottom: '10px'
-}}>
-<span style={{
-position: 'absolute',
-bottom: '-10px',
-left: '0',
-width: '80px',
-height: '4px',
-background: '#EA4335',
-borderRadius: '2px'
-}}></span>
-</h1>
-<p className="lead" style={{ fontSize: '1.2rem', lineHeight: '1.6' }}>
-As Google Developer Groups, we've hosted meetups, hands-on workshops and hackathons to explore technologies like AI, cloud and mobile development. From networking events to collaborative coding sessions, we've connected developers, shared knowledge and built impactful solutions, fostering innovation and growth within our community.
-</p>
-</div>
-</div>
-</div>
-</div>
+        /* ----------------------------------------------------------- Section 2 */
+        typeIn(".section2-heading", section2Ref.current);
 
-{/* Enhanced CSS animations */}
-<style jsx="true">{`
-@keyframes gradient {
-0% { background-position: 0% 50%; }
-50% { background-position: 100% 50%; }
-100% { background-position: 0% 50%; }
-}
+        gsap.from(".section2-image", {
+            scrollTrigger: { trigger: section2Ref.current, start: "top 78%", once: true },
+            x: 70, opacity: 0, duration: 1.1, ease: "power3.out",
+        });
 
-@keyframes float {
-0%, 100% { transform: translateY(0px) rotate(0deg); }
-50% { transform: translateY(-20px) rotate(5deg); }
-}
+        gsap.from(".section2-content .reveal", {
+            scrollTrigger: { trigger: section2Ref.current, start: "top 78%", once: true },
+            y: 34, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out",
+        });
 
-@keyframes glow {
-0%, 100% { box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3); }
-50% { box-shadow: 0 8px 25px rgba(66, 133, 244, 0.6); }
-}
+        /* ---------------------------------------------------------------- CTA */
+        gsap.from(".cta-panel", {
+            scrollTrigger: { trigger: ctaRef.current, start: "top 85%", once: true },
+            y: 40, opacity: 0, scale: 0.97, duration: 0.9, ease: "power3.out",
+        });
 
-@keyframes blink {
-from, to { opacity: 1; }
-50% { opacity: 0; }
-}
+        if (window.innerWidth < 768) {
+            gsap.set(".floating-element", { scale: 0.6 });
+        }
+    }, []);
 
-.hero-title::after, .text-reveal::after {
-content: "|";
-animation: blink 1s step-end infinite;
-margin-left: 5px;
-color: #4285F4;
-vertical-align: middle;
-}
+    // Shared 3D tilt for the illustrations
+    const tilt = (deg) => ({
+        onMouseEnter: (e) => gsap.to(e.currentTarget, { rotationY: deg, scale: 1.04, duration: 0.5, ease: "power2.out" }),
+        onMouseLeave: (e) => gsap.to(e.currentTarget, { rotationY: -deg, scale: 1, duration: 0.5, ease: "power2.out" }),
+    });
 
-.floating-element {
-animation: float 6s ease-in-out infinite;
-will-change: transform;
-backface-visibility: hidden;
-}
+    return (
+        <>
+            <div className="scroll-progress" />
 
-.hero-button button {
-animation: glow 3s ease-in-out infinite;
-will-change: transform, box-shadow;
-}
+            {/* ============================================================ Hero */}
+            <section className="position-relative overflow-hidden" ref={heroRef}>
+                <div className="hero-aurora" />
+                <div className="hero-grid" />
 
-.text-reveal {
-overflow: visible; /* Prevent clipping */
-will-change: transform, opacity;
-}
+                {/* Decorative orbs */}
+                <div className="floating-element" style={{ position: 'absolute', top: '12%', left: '8%', width: '72px', height: '72px', background: 'linear-gradient(45deg, var(--g-blue), var(--g-green))', opacity: 0.18, borderRadius: '50%', zIndex: 0 }} />
+                <div className="floating-element" style={{ position: 'absolute', top: '22%', right: '12%', width: '44px', height: '44px', background: 'linear-gradient(45deg, var(--g-red), var(--g-yellow))', opacity: 0.2, borderRadius: '50%', zIndex: 0 }} />
+                <div className="floating-element" style={{ position: 'absolute', bottom: '18%', left: '16%', width: '96px', height: '96px', background: 'linear-gradient(45deg, var(--g-yellow), var(--g-red))', opacity: 0.14, borderRadius: '50%', zIndex: 0 }} />
+                <div className="floating-element" style={{ position: 'absolute', bottom: '26%', right: '8%', width: '56px', height: '56px', background: 'linear-gradient(45deg, var(--g-green), var(--g-blue))', opacity: 0.18, borderRadius: '50%', zIndex: 0 }} />
 
-.section1-image, .section2-image {
-will-change: transform, filter;
-backface-visibility: hidden;
-transition: all 0.5s ease;
-}
+                <div className="container col-xxl-8 position-relative" style={{ zIndex: 1 }}>
+                    <div className="row flex-lg-row-reverse align-items-center g-5 py-5" style={{ minHeight: '92vh' }}>
+                        <div className="col-10 col-sm-8 col-lg-6">
+                            <img
+                                src={hero}
+                                className="d-block mx-lg-auto img-fluid hero-image"
+                                alt="Illustration of students building with Google technologies"
+                                width="488"
+                                height="488"
+                                style={{ transform: 'perspective(1000px) rotateY(-5deg)' }}
+                                {...tilt(5)}
+                            />
+                        </div>
 
-.section1-image:hover, .section2-image:hover {
-transform: perspective(1000px) rotateY(0deg) scale(1.05) !important;
-filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2));
-}
+                        <div className="col-lg-6">
+                            <div className="hero-badge mb-4">
+                                <span className="dot-cluster">
+                                    <span /><span /><span /><span />
+                                </span>
+                                Google Developer Groups On Campus · SDSF, DAVV
+                            </div>
 
-.hero-image {
-will-change: transform;
-backface-visibility: hidden;
-}
+                            <h1 className="display-4 fw-bold mb-4 hero-title">Hello, Programmers!</h1>
 
-@media (prefers-reduced-motion: reduce) {
-.floating-element, .hero-image, .hero-button button {
-animation: none !important;
-}
-}
-`}</style>
-</>
-);
-}
+                            <p className="lead hero-text" style={{ fontSize: '1.15rem', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+                                Google Developer Groups are university based community groups for students interested in
+                                Google developer technologies. Students from all undergraduate or graduate programs with an
+                                interest in growing as a developer are welcome. By joining a GDG, students grow their
+                                knowledge in a peer-to-peer learning environment and build solutions for local businesses
+                                and their community.
+                            </p>
+
+                            <div className="d-flex flex-wrap gap-3 mt-4 hero-actions">
+                                <a
+                                    href="https://gdg.community.dev/gdg-on-campus-school-of-data-science-and-forecasting-indore-india/"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="btn btn-gdg btn-lg"
+                                >
+                                    Join the Chapter <i className="bi bi-arrow-right ms-1" />
+                                </a>
+                                <Link to="/events" className="btn btn-gdg-ghost btn-lg">
+                                    <i className="bi bi-calendar-event me-2" /> Explore Events
+                                </Link>
+                            </div>
+
+                            <div className="mt-5 d-none d-lg-block">
+                                <a href="#what-we-do" className="scroll-cue">
+                                    <span className="mouse" />
+                                    Scroll
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* =========================================================== Stats */}
+            <section className="stats-band py-5" ref={statsRef}>
+                <div className="container col-xxl-8">
+                    <div className="row g-4">
+                        {stats.map((s) => (
+                            <div className="col-6 col-lg-3" key={s.label}>
+                                <div className="stat-card">
+                                    <div
+                                        className="stat-value"
+                                        style={{ color: s.color }}
+                                        data-value={s.value}
+                                        data-suffix={s.suffix}
+                                    >
+                                        {s.value}{s.suffix}
+                                    </div>
+                                    <div className="stat-label">{s.label}</div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ==================================================== What we do */}
+            <section className="position-relative overflow-hidden" id="what-we-do" ref={section1Ref}>
+                <div className="container col-xxl-8">
+                    <div className="row flex-lg-row-reverse align-items-center g-5 py-5" style={{ minHeight: '80vh' }}>
+                        <div className="col-lg-6 section1-content">
+                            <div className="section-eyebrow reveal" style={{ color: 'var(--g-blue)' }}>Our Mission</div>
+                            <h2 className="display-5 fw-bold section-heading section1-heading">What we do!</h2>
+                            <span className="section-rule" style={{ background: 'var(--g-blue)' }} />
+                            <p className="lead reveal" style={{ fontSize: '1.12rem', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+                                Google Developer Groups on Campus at the School of Data Science and Forecasting, DAVV, is a
+                                student-led technical club dedicated to fostering a vibrant community of tech enthusiasts.
+                                Our club empowers students to explore the latest advancements in computer technology,
+                                collaborate with like-minded peers and develop valuable skills through hands-on learning
+                                and engaging events.
+                            </p>
+
+                            <div className="d-flex flex-wrap gap-2 mt-4 focus-strip">
+                                {focusAreas.map((f) => (
+                                    <span className="focus-chip" key={f.label}>
+                                        <i className={`bi ${f.icon}`} style={{ color: f.color }} />
+                                        {f.label}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="col-10 col-sm-8 col-lg-6">
+                            <img
+                                src={blue}
+                                className="d-block mx-lg-auto img-fluid section-visual section1-image"
+                                alt="Students collaborating at a GDG on Campus session"
+                                width="488"
+                                height="488"
+                                loading="lazy"
+                                style={{ transform: 'perspective(1000px) rotateY(5deg)' }}
+                                {...tilt(-5)}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div className="container">
+                <hr className="section-divider my-0" />
+            </div>
+
+            {/* ============================================== What we have done */}
+            <section className="position-relative overflow-hidden" ref={section2Ref}>
+                <div className="container col-xxl-8">
+                    <div className="row flex-lg-row-reverse align-items-center g-5 py-5" style={{ minHeight: '80vh' }}>
+                        <div className="col-10 col-sm-8 col-lg-6">
+                            <img
+                                src={red}
+                                className="d-block mx-lg-auto img-fluid section-visual section2-image"
+                                alt="Highlights from past GDG on Campus events"
+                                width="488"
+                                height="488"
+                                loading="lazy"
+                                style={{ transform: 'perspective(1000px) rotateY(-5deg)' }}
+                                {...tilt(5)}
+                            />
+                        </div>
+
+                        <div className="col-lg-6 section2-content">
+                            <div className="section-eyebrow reveal" style={{ color: 'var(--g-red)' }}>Our Track Record</div>
+                            <h2 className="display-5 fw-bold section-heading section2-heading">What we have done!</h2>
+                            <span className="section-rule" style={{ background: 'var(--g-red)' }} />
+                            <p className="lead reveal" style={{ fontSize: '1.12rem', lineHeight: 1.7, color: 'var(--text-muted)' }}>
+                                As Google Developer Groups, we&apos;ve hosted meetups, hands-on workshops and hackathons to
+                                explore technologies like AI, cloud and mobile development. From networking events to
+                                collaborative coding sessions, we&apos;ve connected developers, shared knowledge and built
+                                impactful solutions, fostering innovation and growth within our community.
+                            </p>
+
+                            <div className="d-flex flex-wrap gap-3 mt-4 reveal">
+                                <Link to="/flashback" className="btn btn-gdg-ghost">
+                                    <i className="bi bi-images me-2" /> View Flashback
+                                </Link>
+                                <Link to="/team" className="btn btn-gdg-ghost">
+                                    <i className="bi bi-people me-2" /> Meet the Team
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ============================================================ CTA */}
+            <section className="container col-xxl-8 py-5 my-4" ref={ctaRef}>
+                <div className="cta-panel">
+                    <span className="stripe" />
+                    <h2 className="fw-bold mb-3" style={{ color: 'var(--text-color)' }}>
+                        Ready to build something with us?
+                    </h2>
+                    <p className="lead mb-4 mx-auto" style={{ maxWidth: '620px', color: 'var(--text-muted)' }}>
+                        Whether you are writing your first line of code or shipping your tenth project, there is a place
+                        for you at GDG On Campus SDSF. Come for the workshops, stay for the community.
+                    </p>
+                    <div className="d-flex flex-wrap gap-3 justify-content-center">
+                        <a
+                            href="https://gdg.community.dev/gdg-on-campus-school-of-data-science-and-forecasting-indore-india/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-gdg btn-lg"
+                        >
+                            Become a Member <i className="bi bi-arrow-right ms-1" />
+                        </a>
+                        <Link to="/contact-us" className="btn btn-gdg-ghost btn-lg">
+                            <i className="bi bi-envelope me-2" /> Get in Touch
+                        </Link>
+                    </div>
+                </div>
+            </section>
+        </>
+    );
+};
 
 export default Home;

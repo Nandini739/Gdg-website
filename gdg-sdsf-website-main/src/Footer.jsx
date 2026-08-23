@@ -23,7 +23,7 @@ const Footer = () => {
                                         <img src={gdg_logo} alt="GDG Logo" height="40"
                                             className="themed-logo"
                                             style={{
-                                                filter: 'var(--logo-filter)',
+                                                filter: 'var(--footer-logo-filter)',
                                                 transition: 'all 0.3s ease'
                                             }}
                                             onMouseEnter={(e) => gsap.to(e.target, { scale: 1.1, duration: 0.3 })}

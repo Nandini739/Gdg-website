@@ -1,21 +1,670 @@
+/* ==========================================================================
+   GDG On Campus · SDSF — design tokens
+   Light values live on :root, dark overrides on [data-theme='dark'].
+   Imported from src/main.jsx AFTER bootstrap so these win.
+   ========================================================================== */
+
 :root {
-  /* ... existing light mode vars ... */
-  --footer-bg: #f8f9fa;
-  --footer-text: #6c757d;
-  --footer-border: #e9ecef;
-  --nav-text: #212529; /* Added to match your Navbar request */
+  /* Google brand palette */
+  --g-blue: #4285f4;
+  --g-red: #ea4335;
+  --g-yellow: #fbbc05;
+  --g-green: #34a853;
+
+  /* Surfaces & text */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8f9fa;
+  --text-color: #202124;
+  --text-muted: #5f6368;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --blue-heading: #1a73e8;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.12);
+
+  /* Navbar */
+  --nav-text: #212529;
   --nav-bg-scrolled: rgba(255, 255, 255, 0.9);
   --nav-border: rgba(0, 0, 0, 0.1);
+  --toggler-filter: none;
+
+  /* banner.png is the full-colour GDG SDSF wordmark — never flatten it.
+     gdg_logo.png is a solid WHITE mark, so it needs the opposite treatment. */
+  --logo-filter: none;
+  --footer-logo-filter: invert(1) brightness(0.3);
+
+  /* Footer */
+  --footer-bg: #f8f9fa;
+  --footer-text: #6c757d;
+  --footer-text-muted: #5f6368;
+  --footer-border: #e9ecef;
+  --footer-bg-gradient: linear-gradient(180deg, #f8f9fa 0%, #eceff3 100%);
+  --footer-wave-color: #f8f9fa;
+
+  /* Homepage atmosphere */
+  --aurora-blue: rgba(66, 133, 244, 0.16);
+  --aurora-red: rgba(234, 67, 53, 0.12);
+  --aurora-yellow: rgba(251, 188, 5, 0.12);
+  --aurora-green: rgba(52, 168, 83, 0.12);
+  --grid-line: rgba(0, 0, 0, 0.045);
 }
 
 [data-theme='dark'] {
-  /* ... existing dark mode vars ... */
-  --footer-bg: #0b1120; /* Slightly darker than the main bg for depth */
-  --footer-text: #94a3b8;
-  --footer-border: rgba(255, 255, 255, 0.05);
+  --bg: #0f172a;
+  --surface: #151f36;
+  --surface-2: #1b2740;
+  --text-color: #e8eaed;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --blue-heading: #8ab4f8;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+
   --nav-text: #f8f9fa;
   --nav-bg-scrolled: rgba(15, 23, 42, 0.95);
   --nav-border: rgba(255, 255, 255, 0.1);
-  --logo-filter: brightness(0) invert(1);
   --toggler-filter: invert(1);
+
+  /* Lift the wordmark for a dark background while KEEPING the Google
+     chevron colours. brightness(0) invert(1) would erase the branding. */
+  --logo-filter: brightness(1.75) contrast(1.05);
+  --footer-logo-filter: none;
+
+  --footer-bg: #0b1120;
+  --footer-text: #94a3b8;
+  --footer-text-muted: #94a3b8;
+  --footer-border: rgba(255, 255, 255, 0.05);
+  --footer-bg-gradient: linear-gradient(180deg, #0b1120 0%, #070c17 100%);
+  --footer-wave-color: #0b1120;
+
+  --aurora-blue: rgba(66, 133, 244, 0.22);
+  --aurora-red: rgba(234, 67, 53, 0.16);
+  --aurora-yellow: rgba(251, 188, 5, 0.13);
+  --aurora-green: rgba(52, 168, 83, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.05);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-color);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ==========================================================================
+   Navbar logo
+   Height-driven so the 2:1 stacked mark stays compact; shrinking anchors to
+   the left edge so the wordmark doesn't drift while scrolling.
+   ========================================================================== */
+
+.gdg-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 14px 0;
+  background: transparent;
+  transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.gdg-navbar.scrolled {
+  padding: 6px 0;
+  background: var(--nav-bg-scrolled);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: var(--shadow-md);
+}
+
+/* Google four-colour hairline, revealed on scroll */
+.gdg-navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gdg-navbar.scrolled::after { transform: scaleX(1); }
+
+.nav-logo {
+  height: 104px;
+  width: auto;
+  display: block;
+  transform-origin: left center;
+  transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s ease;
+}
+
+.gdg-navbar.scrolled .nav-logo { height: 82px; }
+
+@media (max-width: 991.98px) {
+  .nav-logo { height: 86px; }
+  .gdg-navbar.scrolled .nav-logo { height: 70px; }
+}
+
+@media (max-width: 767.98px) {
+  .nav-logo { height: 72px; }
+  .gdg-navbar.scrolled .nav-logo { height: 62px; }
+}
+
+@media (max-width: 575.98px) {
+  .nav-logo { height: 58px; }
+  .gdg-navbar.scrolled .nav-logo { height: 52px; }
+}
+
+/* --------------------------------------------------------------- Nav links */
+
+.gdg-nav-link {
+  position: relative;
+  color: var(--nav-text) !important;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: 10px;
+  transition: color 0.28s ease, background 0.28s ease, transform 0.28s ease;
+}
+
+.gdg-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.15rem;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--link-color, var(--g-blue));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gdg-nav-link:hover,
+.gdg-nav-link.active {
+  color: var(--link-color, var(--g-blue)) !important;
+}
+
+.gdg-nav-link:hover { transform: translateY(-2px); }
+
+.gdg-nav-link:hover::after,
+.gdg-nav-link.active::after { transform: scaleX(1); }
+
+/* ------------------------------------------------------------ Nav CTA button */
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #fff !important;
+  text-decoration: none;
+  background: linear-gradient(120deg, var(--g-blue), var(--g-green));
+  box-shadow: 0 4px 14px rgba(66, 133, 244, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(66, 133, 244, 0.45);
+}
+
+/* --------------------------------------------------------- Theme toggle pill */
+
+.theme-toggle-btn {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 1.15rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px) rotate(-15deg);
+  border-color: var(--g-blue);
+  box-shadow: var(--shadow-md);
+}
+
+/* ------------------------------------------------------------ Burger button */
+
+.nav-burger {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  padding: 0;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: none !important;
+}
+
+.nav-burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nav-text);
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ------------------------------------------------------------- Mobile panel */
+
+@media (max-width: 767.98px) {
+  .gdg-navbar .navbar-collapse {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    margin-top: 1rem;
+    padding: 0.75rem 0.5rem 1rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .gdg-nav-link { font-size: 1.1rem; }
+  .gdg-nav-link::after { left: 1rem; right: auto; width: 26px; }
+  .nav-cta { width: 100%; justify-content: center; }
+}
+
+/* ==========================================================================
+   Scroll progress bar
+   ========================================================================== */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green));
+  z-index: 2000;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 42rem at 12% 18%, var(--aurora-blue), transparent 60%),
+    radial-gradient(38rem 38rem at 88% 12%, var(--aurora-red), transparent 60%),
+    radial-gradient(34rem 34rem at 75% 85%, var(--aurora-green), transparent 60%),
+    radial-gradient(30rem 30rem at 20% 90%, var(--aurora-yellow), transparent 60%);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(1.5%, -1.5%, 0) scale(1.06); }
+  100% { transform: translate3d(-1.5%, 1.5%, 0) scale(1.02); }
+}
+
+/* Blueprint grid — reads as "engineering", keeps the hero from feeling empty */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 40%, transparent 100%);
+}
+
+/* Opacity is set per-orb inline; keep this rule transform-only. */
+.floating-element {
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: blur(0.5px);
+}
+
+/* Chapter badge above the headline */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem 0.45rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.hero-badge .dot-cluster {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.hero-badge .dot-cluster span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+  animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+.hero-badge .dot-cluster span:nth-child(1) { background: var(--g-blue); animation-delay: 0s; }
+.hero-badge .dot-cluster span:nth-child(2) { background: var(--g-red); animation-delay: 0.2s; }
+.hero-badge .dot-cluster span:nth-child(3) { background: var(--g-yellow); animation-delay: 0.4s; }
+.hero-badge .dot-cluster span:nth-child(4) { background: var(--g-green); animation-delay: 0.6s; }
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.75; }
+}
+
+/* Typewriter caret — only present while `.is-typing` is on the element */
+@keyframes caret-blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.is-typing::after {
+  content: "|";
+  animation: caret-blink 1s step-end infinite;
+  margin-left: 4px;
+  color: var(--g-blue);
+  -webkit-text-fill-color: var(--g-blue);
+  vertical-align: baseline;
+  font-weight: 400;
+}
+
+.hero-title {
+  background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.25;
+  padding-bottom: 0.15em;
+}
+
+.hero-image {
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.16));
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn-gdg {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(120deg, var(--g-blue), var(--g-green));
+  box-shadow: 0 6px 18px rgba(66, 133, 244, 0.32);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-gdg:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(66, 133, 244, 0.42);
+}
+
+.btn-gdg-ghost {
+  border: 1.5px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  background: var(--surface);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.btn-gdg-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--g-blue);
+  color: var(--g-blue);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   Scroll cue
+   ========================================================================== */
+
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.scroll-cue:hover { color: var(--g-blue); }
+
+.scroll-cue .mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-cue .mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+  animation: wheel-drop 1.8s ease-in-out infinite;
+}
+
+@keyframes wheel-drop {
+  0% { opacity: 0; transform: translate(-50%, -4px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 12px); }
+}
+
+/* ==========================================================================
+   Stats band
+   ========================================================================== */
+
+.stats-band {
+  background: var(--surface-2);
+  border-block: 1px solid var(--border-color);
+}
+
+.stat-card {
+  text-align: center;
+  padding: 1.25rem 0.5rem;
+  position: relative;
+}
+
+.stat-value {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Section headings
+   ========================================================================== */
+
+.section-heading {
+  position: relative;
+  line-height: 1.25;
+  padding-bottom: 0.6rem;
+  color: var(--text-color);
+}
+
+.section-rule {
+  display: block;
+  width: 84px;
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.section-divider {
+  height: 2px;
+  border: 0;
+  opacity: 1;
+  background: linear-gradient(to right, transparent, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green), transparent);
+}
+
+/* ==========================================================================
+   Focus-area chips
+   ========================================================================== */
+
+.focus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-color);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.focus-chip:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: currentColor;
+}
+
+.focus-chip i { font-size: 1.05rem; }
+
+/* ==========================================================================
+   Section imagery
+   ========================================================================== */
+
+.section-visual {
+  border-radius: 22px;
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.14));
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.section-visual:hover {
+  filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.22));
+}
+
+/* ==========================================================================
+   Closing call to action
+   ========================================================================== */
+
+.cta-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(2.5rem, 6vw, 4rem);
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.cta-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(28rem 28rem at 8% 0%, var(--aurora-blue), transparent 62%),
+    radial-gradient(26rem 26rem at 92% 100%, var(--aurora-green), transparent 62%);
+}
+
+.cta-panel > * { position: relative; z-index: 1; }
+
+.cta-panel .stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  z-index: 1;
+  background: linear-gradient(90deg, var(--g-blue), var(--g-red), var(--g-yellow), var(--g-green));
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hero-aurora { animation: none; }
 }

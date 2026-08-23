@@ -3,13 +3,25 @@
     "title": "Developing with Agents & TechSprint Hackathon Swags Distribution",
     "date": "16th April 2026",
     "description": "Google Developer Groups On Campus – SDSF hosted an exciting hands-on technical session followed by the official TechSprint Hackathon Swags Distribution ceremony.\n\n🕑 Time: 2:00 PM – 3:00 PM (IST)\n\n📍 Venue: SDSF, DAVV\n\n🎤 Speaker: Jahnavi Mishra (Web Dev Lead, GDGoC SDSF)\n\nSession Highlights:\n\n- Introduction to AI Agents & Vibe Coding IDE\n- Building a project from planning to execution\n- Working with MCP Servers\nThe session demonstrated how AI-powered development workflows can help developers rapidly transform ideas into working products.\n\n🎁 TechSprint Hackathon Swags Distribution\n\nFollowing the session, participants and winners of the TechSprint Hackathon received exclusive GDGoC swags in recognition of their dedication, innovation, and outstanding performance. The ceremony celebrated the success of the hackathon while bringing together the GDGoC SDSF community.",
-    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-developing-with-agents/"
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-developing-with-agents/",
+    "caraousel_id": "event-developing-with-agents",
+    "images": [
+      "/event-photos/techsprint.png",
+      "/event-photos/techsprint2.jpeg",
+      "/event-photos/techsprint3.png"
+    ]
   },
   {
     "title": "Machine Learning Unfolded",
     "date": "15th April 2026",
     "description": "Kickstart your journey into Artificial Intelligence and Machine Learning with this beginner-friendly session.\n\n🕑 Time: 2:00 PM – 3:00 PM (IST)\n\n📍 Venue: SDSF, DAVV\n\n🎤 Speaker: Trishansh Sahane (AI/ML & Data Science Lead, GDGoC SDSF)\n\nTopics Covered:\n\n- Introduction to AI, Machine Learning & Data Science\n\n- Building your first Machine Learning project from scratch\n\n- Roadmap to begin your AI/ML journey\n\nJoin us for an engaging session designed to help students take their first step into the world of AI and Machine Learning.",
-    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-machine-learning-unfolded/"
+    "link": "https://gdg.community.dev/events/details/google-gdg-on-campus-school-of-data-science-and-forecasting-indore-india-presents-machine-learning-unfolded/",
+    "caraousel_id": "event-machine-learning-unfolded",
+    "images": [
+      "/event-photos/ml1.png",
+      "/event-photos/ml2.jpeg",
+      "/event-photos/ml4.jpeg"
+    ]
   },
   {
     "title": "Master Git & GitHub – Version Control Simplified",
