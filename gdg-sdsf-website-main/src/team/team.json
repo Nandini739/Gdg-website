@@ -16,14 +16,14 @@
 },{
         "name": "Akhilesh Rajoriya",
         "role": "AI & ML Lead",
-        "image": "",
+        "image": "/team-photos/akhilesh.jpeg",
         "github":  "https://github.com/Akhilesh-Rajoriya" ,
         "linkedin": " https://www.linkedin.com/in/akhilesh-rajoriya-253535316/",
         "instagram": ""
     },{
         "name": "Om Singh Lodhi",
         "role": "AI & ML Co-Lead",
-        "image": "",
+        "image": "/team-photos/omsingh.jpeg",
         "github":  "https://www.linkedin.com/in/om-singh-lodhi-b13b58381" ,
         "linkedin": "https://github.com/omsingh-19",
         "instagram": ""
@@ -38,7 +38,7 @@
     },{
         "name": "Vansh Jain",
         "role": "Web Dev Co-Lead",
-        "image": "",
+        "image": "/team-photos/vansh.png",
         "github":  "https://github.com/Vanshjain-159" ,
         "linkedin": "https://www.linkedin.com/in/vansh-jain-176a473b8",
         "instagram": ""
@@ -60,7 +60,7 @@
     {
         "name": "Apoorva Rathore",
             "role": "Graphic Design Co-Lead",
-            "image": "",
+            "image": "/team-photos/apoorva.jpeg",
             "github": "",
             "linkedin": "https://www.linkedin.com/in/apoorva-rathore-15880122b?utm_source=share_via&utm_content=profile&utm_medium=member_android",
             "instagram": ""
@@ -76,7 +76,7 @@
 {
      "name": "Yash Mathur",
             "role": "Cloud Lead",
-            "image": "",
+            "image": "/team-photos/yashmathur.jpeg",
             "github": "https://github.com/yashmathur1207",
             "linkedin": "www.linkedin.com/in/yashmathur7",
             "instagram": ""
@@ -84,7 +84,7 @@
     
      "name": " Ayush Patel",
             "role": "Event Management Lead",
-            "image": "",
+            "image":"/team-photos/ayushpatel.jpg" ,
             "github": "",
             "linkedin": "https://www.linkedin.com/in/ayush-patel-373477224",
             "instagram": ""
@@ -92,14 +92,14 @@
 },{
      "name": " Sanvi Tiwari",
             "role": "Event Management Co-Lead",
-            "image": "",
+            "image": "/team-photos/sanvi.jpeg",
             "github": "",
             "linkedin": "https://www.linkedin.com/in/sanvi-tiwari-304b26346/",
             "instagram": ""
 },{
     "name": "Shoubhik Chowdhury",
             "role": "Marketing and Social Media Lead ",
-            "image": "",
+            "image": "/team-photos/shoubhik.jpeg",
             "github": "https://github.com/shoubhikchowdhury",
             "linkedin": "https://www.linkedin.com/in/shoubhik-chowdhury-426bb3388?utm_source=share_via&utm_content=profile&utm_medium=member_android",
             "instagram": ""
